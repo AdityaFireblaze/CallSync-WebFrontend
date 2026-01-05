@@ -1,0 +1,160 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+@import "tailwindcss";
+
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    html {
+        font-family: 'Kufam', sans-serif;
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    body {
+        background-color: var(--base-100);
+        color: var(--text-base);
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    * {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+
+    .separator {
+        width: 1px;
+        height: 2rem;
+        background-color: var(--primary);
+    }
+
+    .dark .separator {
+        background-color: var(--dark-base-100);
+    }
+
+    .button {
+        color: white;
+        background-color: var(--button-bg);
+    }
+
+    /* Scrollbar Styling for Light Theme */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+        border: 2px solid #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+
+    /* Scrollbar Styling for Dark Theme */
+    .dark ::-webkit-scrollbar-track {
+        background: #1e293b;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+        background: #475569;
+        border: 2px solid #1e293b;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+    }
+
+    /* Firefox Scrollbar */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 #f1f5f9;
+    }
+
+    .dark * {
+        scrollbar-color: #475569 #1e293b;
+    }
+}
+
+:root {
+    --base-100: #ffffff;
+    --base-200: #f3f4f6;
+    --base-300: #e5e7eb;
+    --dark-base-100: #0f172a;
+    --text-base: #0f172a;
+    --text-base-200: #4f5e7f;
+    --dark-text-base: #e2e8f0;
+    --primary: #132440;
+    --secondary: #E9B63B;
+    --accent: #59AC77;
+    --button-bg: #211832;
+}
+
+
+/* .dark {
+    --base-100: #0f172a;
+    --base-200: #1e293b;
+    --base-300: #334155;
+    --dark-base-100: #ffffff;
+    --text-base: #e2e8f0;
+    --dark-text-base: #0f172a;
+    --primary: #FFECC0;
+    --secondary: #E9B63B;
+    --button-bg: #E9B63B;
+} */
+
+.dark {
+    --base-100: #121212;
+    --base-200: #1e1e1e;
+    --base-300: #2a2a2a;
+    --dark-base-100: #ffffff;
+    --text-base: #e2e2e2;
+    --text-base-200: #c3c3c3;
+    --dark-text-base: #0f0f0f;
+    --primary: #f5f5f5;
+    --secondary: #E9B63B;
+    --accent: #59AC77;
+    --button-bg: #E9B63B;
+}
+
+/* Custom utility classes */
+.gradient-bg {
+    background: #ffffff;
+}
+
+.dark .gradient-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out forwards;
+}

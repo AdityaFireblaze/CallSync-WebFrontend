@@ -1,0 +1,157 @@
+import { useState } from "react";
+import UsersTableHeader from "./UsersTableHeader";
+import UsersTableRow from "./UsersTableRow";
+
+const UsersTable = ({ users, showTrashed, setShowTrashed, showCount, setShowCount, onDeleteUser, onEditUser, onRestoreUser, onPermanentDelete }) => {
+  const [searchName, setSearchName] = useState("");
+  const [searchEmail, setSearchEmail] = useState("");
+  const [searchPhone, setSearchPhone] = useState("");
+
+  // Filter users based on search inputs and trash status
+  const filteredUsers = users.filter((user) => {
+    const matchesName = user.name.toLowerCase().includes(searchName.toLowerCase());
+    const matchesEmail = user.email.toLowerCase().includes(searchEmail.toLowerCase());
+    const matchesPhone = user.phone.includes(searchPhone);
+    const matchesTrashStatus = showTrashed ? user.isTrashed : !user.isTrashed;
+    return matchesName && matchesEmail && matchesPhone && matchesTrashStatus;
+  });
+
+  return (
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <UsersTableHeader
+        showTrashed={showTrashed}
+        setShowTrashed={setShowTrashed}
+        showCount={showCount}
+        setShowCount={setShowCount}
+      />
+      
+      <div className="overflow-x-auto">
+        <table className="w-full">
+          <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
+            <tr>
+              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">
+                Sr. No.
+              </th>
+              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">
+                <div className="flex items-center gap-2">
+                  Name
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                  </svg>
+                </div>
+              </th>
+              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">
+                <div className="flex items-center gap-2">
+                  Email
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11l5 5 5-5" />
+                  </svg>
+                </div>
+              </th>
+              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">
+                <div className="flex items-center gap-2">
+                  Phone
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11l5 5 5-5" />
+                  </svg>
+                </div>
+              </th>
+              <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">
+                Action
+              </th>
+            </tr>
+            <tr className="bg-white dark:bg-gray-800">
+              <th className="px-6 py-4"></th>
+              <th className="px-6 py-4">
+                <input
+                  type="text"
+                  placeholder="Search"
+                  value={searchName}
+                  onChange={(e) => setSearchName(e.target.value)}
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                />
+              </th>
+              <th className="px-6 py-4">
+                <input
+                  type="text"
+                  placeholder="Search"
+                  value={searchEmail}
+                  onChange={(e) => setSearchEmail(e.target.value)}
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                />
+              </th>
+              <th className="px-6 py-4">
+                <input
+                  type="text"
+                  placeholder="Search"
+                  value={searchPhone}
+                  onChange={(e) => setSearchPhone(e.target.value)}
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                />
+              </th>
+              <th className="px-6 py-4"></th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+            {filteredUsers.length === 0 ? (
+              <tr>
+                <td colSpan="5" className="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                  {users.length === 0 ? "Not any users registered yet" : "No users match your search"}
+                </td>
+              </tr>
+            ) : (
+              filteredUsers.map((user, index) => (
+                <UsersTableRow
+                  key={user.id}
+                  user={user}
+                  index={index}
+                  onDelete={onDeleteUser}
+                  onEdit={onEditUser}
+                  onRestore={onRestoreUser}
+                  onPermanentDelete={onPermanentDelete}
+                  showTrashed={showTrashed}
+                />
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+      
+      {/* Pagination */}
+      {users.length > 0 && (
+        <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between">
+          <div className="text-sm text-gray-600 dark:text-gray-400">
+            1 - {filteredUsers.length} of {filteredUsers.length}
+          </div>
+          <div className="flex items-center gap-2">
+            <button className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+              </svg>
+            </button>
+            <button className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button className="px-3 py-1.5 bg-orange-500 text-white rounded-lg font-medium text-sm">
+              1
+            </button>
+            <button className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <button className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default UsersTable;
